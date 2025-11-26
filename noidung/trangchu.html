@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu chuyện lịch sử Vua Quang Trung</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Thiết lập chung */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            /* Bạn có thể thay đổi font */
+        }
+
+        /* --------------------------------- */
+        /* HERO SECTION - Phần Chính */
+        /* --------------------------------- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            color: white;
+            /* Màu chữ mặc định là trắng */
+            overflow: hidden;
+            /* Đảm bảo không bị tràn ra ngoài */
+        }
+
+        /* Thiết lập hình nền */
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Tên file hình nền bạn muốn dùng */
+            background-image: url('img/background chinh.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+            /* Đặt dưới nội dung chính */
+        }
+
+        /* Lớp phủ (Overlay) mờ/tối (Giúp chữ dễ đọc hơn) */
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Thay đổi màu và độ mờ (rgba) nếu cần */
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+            /* Đặt trên hình nền nhưng dưới nội dung */
+        }
+
+
+        /* --------------------------------- */
+        /* THANH ĐIỀU HƯỚNG (NAVBAR) */
+        /* --------------------------------- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .nav-left i,
+        .nav-right i {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-center a:hover {
+            opacity: 1;
+        }
+
+        /* --------------------------------- */
+/* NAV DROPDOWN */
+/* --------------------------------- */
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-dropdown > a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    min-width: 250px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    margin-top: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: block;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    margin: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s;
+    font-weight: normal;
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+    background-color: rgba(255, 153, 0, 0.3);
+    opacity: 1;
+}
+
+        /* --------------------------------- */
+        /* NỘI DUNG CHÍNH (HERO CONTENT) */
+        /* --------------------------------- */
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            /* Đẩy nội dung và tượng về hai phía */
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            height: 100%;
+            /* Chiếm toàn bộ chiều cao của hero-section */
+            padding: 0 40px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .text-content {
+            flex: 0 0 50%;
+            /* Chiếm 50% chiều rộng */
+            padding-right: 20px;
+            z-index: 1;
+            /* Đảm bảo nằm trên lớp phủ */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .text-content h1 {
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .description {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Nút "Đọc thêm" */
+        .btn-read-more {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ff9900;
+            /* Màu cam nổi bật */
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-read-more:hover {
+            background-color: #e68a00;
+        }
+
+        /* Phần tượng (Nếu bạn muốn nó là một khu vực riêng biệt) */
+        .statue-image {
+            flex: 0 0 50%;
+            /* Chiếm 50% chiều rộng */
+            height: 100%;
+            /* Nếu bạn dùng background-image, hãy dùng thuộc tính này */
+            /* background-image: url('duong_dan_anh_tuong_rieng.png'); */
+            /* background-size: contain; */
+            /* background-position: center bottom; */
+            /* background-repeat: no-repeat; */
+            z-index: 1;
+        }
+
+        /* --------------------------------- */
+        /* THANH ICON DƯỚI CÙNG */
+        /* --------------------------------- */
+        .footer-icons {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .footer-icons i {
+            font-size: 18px;
+            color: white;
+            opacity: 0.6;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .footer-icons i:hover {
+            opacity: 1;
+        }
+
+        /* --------------------------------- */
+        /* RESPONSIVE - MOBILE */
+        /* --------------------------------- */
+        @media (max-width: 768px) {
+            .nav-center {
+                display: none;
+            }
+
+                .dropdown-menu {
+        position: static;
+        opacity: 0;
+        visibility: hidden;
+        max-height: 0;
+        overflow: hidden;
+        background-color: rgba(0, 0, 0, 0.9);
+        box-shadow: none;
+        margin-top: 0;
+        border-radius: 0;
+        transform: none;
+        transition: max-height 0.3s ease;
+    }
+    
+    .nav-dropdown:hover .dropdown-menu {
+        opacity: 0;
+        visibility: hidden;
+    }
+    
+    .nav-dropdown.mobile-open .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        max-height: 500px;
+    }
+
+            .nav-center.active {
+                display: flex;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                flex-direction: column;
+                width: 100%;
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 20px 0;
+                z-index: 20;
+            }
+
+            .nav-center.active a {
+                display: block;
+                padding: 12px 20px;
+                margin: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            
+            .hamburger {
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+            }
+
+            .hamburger span {
+                width: 25px;
+                height: 3px;
+                background-color: white;
+                margin: 5px 0;
+                transition: 0.3s;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-8px, 8px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-8px, -8px);
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 0 20px;
+            }
+
+            .text-content {
+                flex: 1;
+                padding-right: 0;
+                padding-bottom: 20px;
+            }
+
+            .text-content h1 {
+                font-size: 48px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .description {
+                font-size: 16px;
+            }
+
+            .statue-image {
+                flex: 1;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .text-content h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .btn-read-more {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+
+</head>
+
+<body
+    style="background-image: url('../img/backgroundnen.png'); background-size: cover; background-position: center; background-attachment: fixed;">
+</body>>
+<div class="hero-section">
+    <header class="navbar">
+        <div class="nav-left">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav class="nav-center">
+            <a href="trangchu.html">Trang chủ</a>
+                <div class="nav-dropdown">
+                    <a href="#">Nội Dung <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="noidung1.html">Tiểu Sử</a>
+                        <a href="noidung2.html">Cuộc Đời, Sự Nghiệp</a>
+                        <a href="noidung3.html">Chiến Tích 1</a>
+                        <a href="noidung3.5.html">Chiến Tích 2</a>
+                        <a href="noidung4.html">Vai Trò</a>
+                        <a href="noidung5.html">Lý Do Thờ Phụng</a>
+                    </div>
+                </div>
+            <a href="vechungtoi.html">Về Chúng Tôi</a>
+            <a href="gopy.html">Đóng góp ý tưởng</a>
+        </nav>
+        <div class="nav-right">
+            <i class="fas fa-search"></i>
+        </div>
+    </header>
+
+    <div class="hero-content">
+        <div class="text-content">
+            <p class="subtitle">Câu chuyện lịch sử</p>
+            <h1>Vua Quang Trung</h1>
+            <p class="description">Giai thoại người anh hùng áo vải</p>
+            <a href="noidung1.html" class="btn-read-more">Đọc thêm</a>
+        </div>
+        <div class="statue-image">
+        </div>
+    </div>
+
+    <div class="footer-icons">
+        <i class="fas fa-history"></i>
+        <i class="fas fa-users"></i>
+        <i class="fas fa-book"></i>
+        <i class="fas fa-map-marker-alt"></i>
+        <i class="fas fa-play-circle"></i>
+    </div>
+</div>
+
+
+
+   <script>
+        // Hamburger menu functionality
+        const hamburger = document.querySelector('.nav-left');
+        const navCenter = document.querySelector('.nav-center');
+        const navLinks = document.querySelectorAll('.nav-center > a');
+        const navDropdown = document.querySelector('.nav-dropdown');
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+
+        // Tạo hamburger icon
+        hamburger.innerHTML = '<div class="hamburger"><span></span><span></span><span></span></div>';
+
+        hamburger.addEventListener('click', () => {
+            const hamburgerIcon = hamburger.querySelector('.hamburger');
+            hamburgerIcon.classList.toggle('active');
+            navCenter.classList.toggle('active');
+        });
+
+        // Xử lý dropdown trên mobile
+        if (window.innerWidth <= 768) {
+            const dropdownLink = navDropdown.querySelector('a');
+            dropdownLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                navDropdown.classList.toggle('mobile-open');
+            });
+        }
+
+        // Đóng menu khi click vào link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.querySelector('.hamburger').classList.remove('active');
+                navCenter.classList.remove('active');
+            });
+        });
+
+        // Đóng dropdown menu items
+        const dropdownItems = document.querySelectorAll('.dropdown-menu a');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navDropdown.classList.remove('mobile-open');
+                hamburger.querySelector('.hamburger').classList.remove('active');
+                navCenter.classList.remove('active');
+            });
+        });
+
+        // Đóng menu khi click ngoài
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                hamburger.querySelector('.hamburger').classList.remove('active');
+                navCenter.classList.remove('active');
+                navDropdown.classList.remove('mobile-open');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

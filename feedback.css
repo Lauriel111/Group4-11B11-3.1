@@ -1,0 +1,247 @@
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+            margin: 0;
+            background-color: rgb(117, 142, 126);
+            font-family: Arial, Helvetica, sans-serif;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .underline-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .underline-nav a {
+            position: relative;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 0;
+            transition: .5s ease;
+        }
+
+        .underline-nav a:hover {
+            color: aquamarine;
+        }
+
+        .underline-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: rgb(42, 167, 230);
+            transition: width 0.3s ease;
+        }
+
+        .underline-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+            position: absolute;
+            right: 20px;
+        }
+
+        .menu-toggle.active {
+            transform: rotate(90deg);
+            transition: 0.3s ease;
+        }
+
+        .social-media {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+            background: #333;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #bbb8b8;
+            color: white;
+            font-size: 24px;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .facebook {
+            background: #3b5998;
+        }
+
+        .twitter {
+            background: #1da1f2;
+        }
+
+        .instagram {
+            background: #e4405f;
+        }
+
+        .linkedin {
+            background: #0077b5;
+        }
+
+        .container {
+            background: linear-gradient(145deg, #f8f8f8, #e9e9e9);
+            padding: 50px;
+            width: 550px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 100px auto;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .star-rating {
+            display: flex;
+            justify-content: left;
+            flex-direction: row-reverse;
+            font-size: 25px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label {
+            color: gold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            font-family: arial;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: none;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #0073e6;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #055bb5;
+        }
+
+        /* ============================= */
+        /* Giao diện Mobile              */
+        /* ============================= */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                min-height: auto;
+                padding: 10px 0;
+            }
+
+            .underline-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .underline-nav a {
+                font-size: 16px;
+                padding: 8px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .underline-nav {
+                display: none;
+                position: absolute;
+                top: 100px;
+                left: 0;
+                width: 100%;
+                background-color: rgb(117, 142, 126);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .underline-nav.show {
+                display: flex;
+            }
+
+            .container {
+                width: 90%;
+                padding: 25px;
+                margin: 30px auto;
+            }
+
+            textarea {
+                height: 100px;
+            }
+
+            .social-media {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 20px 0;
+                gap: 15px;
+            }
+
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+        }

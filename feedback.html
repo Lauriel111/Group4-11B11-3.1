@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeedBack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="feedback.css">
+    
+</head>
+<body>
+    <div class="navbar">
+        <nav class="underline-nav">
+            <a href="index.html">Trang Chủ</a>
+            <a href="Noidung.html">Về Chúng Tôi</a>
+            <a href="sanpham.html">Sản Phẩm</a>
+            <a href="feedback.html">Góp ý</a>
+        </nav>
+        <!-- Hamburger Menu -->
+        <div class="menu-toggle" id="mobile-menu">&#9776;</div>
+    </div>
+
+    <div class="container">
+        <h2>Group 4 Future xin ý kiến</h2>
+        <form action="#">
+            <div class="star-rating">
+                <input type="radio" id="star5" value="5">
+                <label for="star5">&#9733</label>
+
+                <input type="radio" id="star4" value="4">
+                <label for="star4">&#9733</label>
+
+                <input type="radio" id="star3" value="3">
+                <label for="star3">&#9733</label>
+
+                <input type="radio" id="star2" value="2">
+                <label for="star2">&#9733</label>
+
+                <input type="radio" id="star1" value="1">
+                <label for="star1">&#9733</label>
+            </div>
+
+            <textarea name="#" id="#" placeholder="Lớp 11B11 mãi đỉnh 8386!...." required></textarea>
+
+            <button type="submit">Xác Nhận</button>
+        </form>
+    </div>
+
+    <div class="social-media">
+        <a href="https://www.facebook.com" class="social-icon facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.twitter.com" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com" class="social-icon linkedin"><i class="fab fa-linkedin"></i></a>
+    </div>
+
+    <script>
+        // Hamburger Menu Toggle
+        const menuToggle = document.getElementById("mobile-menu");
+        const navLinks = document.querySelector(".underline-nav");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
+            menuToggle.classList.toggle("active");
+        });
+    </script>
+</body>
+</html>

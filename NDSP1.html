@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Diễn Thuyết - Thùng Rác Mini</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: #222;
+            color: #fff;
+        }
+
+        body.dark-mode .navbar {
+            background-color: #111;
+        }
+
+        body.dark-mode .hero {
+            background: linear-gradient(135deg, #333, #555);
+        }
+
+        body.dark-mode .section {
+            background-color: #333;
+            color: #fff;
+        }
+
+        body.dark-mode .card {
+            background-color: #444;
+            border-color: #666;
+        }
+
+        body.dark-mode .footer {
+            background-color: #111;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+            margin: 0;
+            background-color: rgb(117, 142, 126);
+            font-family: Arial, Helvetica, sans-serif;
+            position: relative;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .underline-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .underline-nav a {
+            position: relative;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 0;
+            transition: .5s ease;
+        }
+
+        .underline-nav a:hover {
+            color: aquamarine;
+        }
+
+        .underline-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: rgb(42, 167, 230);
+            transition: width 0.3s ease;
+        }
+
+        .underline-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Toggle Sáng/Tối */
+        #theme-toggle {
+            position: absolute;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        #theme-toggle:hover {
+            color: aquamarine;
+        }
+
+        /* Hamburger */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+            position: absolute;
+            right: 60px;
+        }
+
+        .menu-toggle.active {
+            transform: rotate(90deg);
+            transition: 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4CAF50, #81C784);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin: 0;
+            animation: fadeInUp 2s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            animation: fadeInUp 2.5s ease;
+        }
+
+        .hero .typing {
+            font-size: 2rem;
+            border-right: 2px solid white;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            transition: background-color 0.3s ease;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .card.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .card .icon {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p, .card ul {
+            font-size: 1rem;
+            color: #666;
+            text-align: left;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card li::before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-media {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #bbb8b8;
+            color: white;
+            font-size: 24px;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .facebook { background: #3b5998; }
+        .twitter { background: #1da1f2; }
+        .instagram { background: #e4405f; }
+        .linkedin { background: #0077b5; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                min-height: auto;
+                padding: 10px 0;
+            }
+
+            .underline-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .underline-nav a {
+                font-size: 16px;
+                padding: 8px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .underline-nav {
+                display: none;
+                position: absolute;
+                top: 100px;
+                left: 0;
+                width: 100%;
+                background-color: rgb(117, 142, 126);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .underline-nav.show {
+                display: flex;
+            }
+
+            #theme-toggle {
+                position: static;
+                margin-top: 10px;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                padding: 15px 0;
+            }
+
+            .social-media {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <nav class="underline-nav">
+            <a href="index.html">Trang Chủ</a>
+            <a href="Noidung.html">Về Chúng Tôi</a>
+            <a href="sanpham.html">Sản Phẩm</a>
+            <a href="feedback.html">Góp ý</a>
+        </nav>
+        <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+        <div class="menu-toggle" id="mobile-menu">&#9776;</div>
+    </div>
+
+    <section class="hero">
+        <h1>Sản Phẩm Thùng Rác Mini</h1>
+        <p class="typing">Tên sản phẩm là thùng rác mini</p>
+        <p>Khám phá sự tiện lợi và thân thiện môi trường!</p>
+    </section>
+
+    <section class="section">
+        <h2>📏 Kích thước</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-compress icon"></i>
+                <h3>Nhỏ gọn phù hợp mọi nơi</h3>
+                <p>Kích thước nhỏ gọn phù hợp để trong phòng, bàn học, bàn làm việc hay trong ô tô.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>🌿 Nguyên liệu</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-leaf icon"></i>
+                <h3>An toàn và thân thiện</h3>
+                <p>Nguyên liệu để làm thùng rác mini được làm từ bìa giấy, giấy gói, keo, kẽm nhung và keo nến. Đây là những nguyên liệu rất an toàn với người sử dụng và cũng như môi trường.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>✨ Tính chất nổi bật</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-wind icon"></i>
+                <h3>Khử mùi nhẹ</h3>
+                <p>Có khử mùi nhẹ từ giấy thơm bên trong.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-tools icon"></i>
+                <h3>Dễ tháo lắp</h3>
+                <p>Dễ tháo và lắp khi vệ sinh, thay túi rác tiện lợi.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-palette icon"></i>
+                <h3>Màu sắc đa dạng</h3>
+                <p>Có nhiều màu sắc và trang trí độc đáo thu hút khách hàng.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>💡 Ví dụ sử dụng</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-school icon"></i>
+                <h3>Trên bàn học</h3>
+                <p>Sử dụng để bỏ giấy vụn, bút hư.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-car icon"></i>
+                <h3>Trong xe hơi</h3>
+                <p>Chứa vỏ kẹo hay khăn giấy đã dùng.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>🎯 Thị trường mục tiêu</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-users icon"></i>
+                <h3>Đối tượng khách hàng</h3>
+                <ul>
+                    <li>Học sinh</li>
+                    <li>Nhân viên văn phòng</li>
+                    <li>Tài xế ô tô</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-store icon"></i>
+                <h3>Khu vực bán</h3>
+                <ul>
+                    <li>Các sàn thương mại điện tử (Lazada, Shopee,…)</li>
+                    <li>Nhà sách</li>
+                    <li>Siêu thị nhỏ</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-heart icon"></i>
+                <h3>Nhu cầu người dùng</h3>
+                <p>Ngày càng nhiều người ưa chuộng sự tiện lợi và sạch sẽ nên thùng rác mini là lựa chọn hoàn hảo và góp phần bảo vệ môi trường.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>💼 Kế hoạch kinh doanh</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-dollar-sign icon"></i>
+                <h3>Giá bán lẻ</h3>
+                <p>Khoảng 50.000 đồng/chiếc.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-cogs icon"></i>
+                <h3>Chi phí sản xuất</h3>
+                <p>30.000 đồng/chiếc.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chart-line icon"></i>
+                <h3>Lợi nhuận ước tính</h3>
+                <p>20.000 đồng/chiếc.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>📢 Phương thức quảng bá</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-video icon"></i>
+                <h3>Video hướng dẫn</h3>
+                <p>Làm video ngắn hướng dẫn sử dụng hay quay video về sản phẩm để đăng lên các trang mạng xã hội.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>👍 Điểm mạnh và điểm yếu</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-thumbs-up icon"></i>
+                <h3>Điểm mạnh</h3>
+                <ul>
+                    <li>Dễ sử dụng</li>
+                    <li>Thiết kế nhỏ gọn và tiện lợi</li>
+                    <li>Giá cả phù hợp với học sinh, sinh viên</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-thumbs-down icon"></i>
+                <h3>Điểm yếu</h3>
+                <ul>
+                    <li>Dung tích nhỏ</li>
+                    <li>Không chứa được nhiều rác thải</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <div class="social-media">
+            <a href="https://www.facebook.com" class="social-icon facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.twitter.com" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com" class="social-icon linkedin"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p>&copy; 2023 Group 4 Future. Tất cả quyền được bảo lưu.</p>
+    </div>
+
+   <script>
+    // Toggle Sáng/Tối
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const icon = themeToggle.querySelector('i');
+        if (document.body.classList.contains('dark-mode')) {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        } else {
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+        }
+    });
+
+    // Hamburger Menu
+    const menuToggle = document.getElementById("mobile-menu");
+    const navLinks = document.querySelector(".underline-nav");
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+        menuToggle.classList.toggle("active");
+    });
+
+    // Scroll Animation cho Cards
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card').forEach(card => {
+        observer.observe(card);
+    });
+</script>

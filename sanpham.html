@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nội Dung</title>
+    <link rel="stylesheet" href="sanpham.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* CSS gốc của bạn, với thêm phần intro và contact */
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Cho dark mode */
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: #333;
+            color: #fff;
+        }
+
+        body.dark-mode .navbar {
+            background-color: #222;
+        }
+
+        body.dark-mode .intro {
+            background-color: #444;
+            color: #fff;
+        }
+
+        body.dark-mode .intro h2 {
+            color: #fff;
+        }
+
+        body.dark-mode .intro p {
+            color: #ccc;
+        }
+
+        body.dark-mode .container .product-box {
+            background-color: #444;
+            color: #fff;
+        }
+
+        body.dark-mode .container .coming-soon {
+            background-color: #555;
+            color: #fff;
+        }
+
+        body.dark-mode .contact {
+            background-color: #444;
+            color: #fff;
+        }
+
+        body.dark-mode .contact h2 {
+            color: #fff;
+        }
+
+        body.dark-mode .footer {
+            background-color: #111;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+            margin: 0;
+            background-color: rgb(117, 142, 126);
+            font-family: Arial, Helvetica, sans-serif;
+            position: relative;
+            transition: background-color 0.3s ease; /* Cho dark mode */
+        }
+
+        .underline-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .underline-nav a {
+            position: relative;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 0;
+            transition: .5s ease;
+        }
+
+        .underline-nav a:hover {
+            color: aquamarine;
+        }
+
+        .underline-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: rgb(42, 167, 230);
+            transition: width 0.3s ease;
+        }
+
+        .underline-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Dark Mode Toggle Button */
+        #theme-toggle {
+            position: absolute;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        #theme-toggle:hover {
+            color: aquamarine;
+        }
+
+        /* Section Giới thiệu mới - để làm trang dài hơn */
+        .intro {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #fff;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, color 0.3s ease; /* Cho dark mode */
+        }
+
+        .intro h2 {
+            color: rgb(117, 142, 126);
+            font-size: 28px;
+            margin-bottom: 20px;
+            transition: color 0.3s ease; /* Cho dark mode */
+        }
+
+        .intro p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            transition: color 0.3s ease; /* Cho dark mode */
+        }
+
+        .intro img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .product-box {
+            width: 300px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease; /* Hiệu ứng mượt mà */
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Cho dark mode */
+        }
+
+        .product-box:hover {
+            transform: scale(1.05); /* Phóng to nhẹ */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Bóng đổ sâu hơn */
+            background-color: rgba(255, 255, 255, 0.9); /* Nền mờ nhẹ */
+        }
+
+        .product-content {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin: 0 10px;
+        }
+
+        .product-details {
+            flex: 1;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0 0 0;
+            transition: color 0.3s ease; /* Cho dark mode */
+        }
+
+        /* Class mới cho Coming Soon */
+        .coming-soon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background-color: #ffe6e6; /* Màu hồng nhạt để vui vẻ */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: default; /* Không có link */
+            transition: background-color 0.3s ease, color 0.3s ease; /* Cho dark mode */
+        }
+
+        .coming-soon:hover {
+            transform: scale(1.05);
+            background-color: #ffcccc; /* Đổi màu khi hover */
+        }
+
+        .coming-soon .icon {
+            font-size: 40px;
+            color: #ff69b4; /* Màu hồng cho icon heart */
+            margin-bottom: 10px;
+        }
+
+        .coming-soon h3 {
+            font-size: 20px;
+            color: #ff69b4;
+            margin: 0;
+        }
+
+        /* Section Liên hệ mới - để làm trang dài hơn */
+        .contact {
+            background-color: #e9f5f5;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, color 0.3s ease; /* Cho dark mode */
+        }
+
+        .contact h2 {
+            color: rgb(117, 142, 126);
+            font-size: 28px;
+            margin-bottom: 20px;
+            transition: color 0.3s ease; /* Cho dark mode */
+        }
+
+        .contact form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact input, .contact textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .contact button {
+            background-color: rgb(117, 142, 126);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact button:hover {
+            background-color: rgb(42, 167, 230);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 20px;
+            transition: background-color 0.3s ease; /* Cho dark mode */
+        }
+
+        .social-media {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #bbb8b8;
+            color: white;
+            font-size: 24px;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .facebook {
+            background: #3b5998;
+        }
+
+        .twitter {
+            background: #1da1f2;
+        }
+
+        .instagram {
+            background: #e4405f;
+        }
+
+        .linkedin {
+            background: #0077b5;
+        }
+
+        /* ============================= */
+        /* Giao diện Mobile              */
+        /* ============================= */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                min-height: auto;
+                padding: 10px 0;
+            }
+
+            .underline-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .underline-nav a {
+                font-size: 16px;
+                padding: 8px 0;
+            }
+
+            #theme-toggle {
+                position: static;
+                margin-top: 10px;
+            }
+
+            .intro {
+                padding: 20px 10px;
+            }
+
+            .intro h2 {
+                font-size: 24px;
+            }
+
+            .intro img {
+                max-width: 100%;
+            }
+
+            .container {
+                width: 90%;
+                padding: 25px;
+                margin: 30px auto;
+            }
+
+            .coming-soon {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .coming-soon .icon {
+                font-size: 30px;
+            }
+
+            .coming-soon h3 {
+                font-size: 18px;
+            }
+
+            .contact {
+                padding: 20px 10px;
+            }
+
+            .contact h2 {
+                font-size: 24px;
+            }
+
+            .footer {
+                padding: 15px 0;
+            }
+
+            .social-media {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <nav class="underline-nav">
+            <a href="index.html">Trang Chủ</a>
+            <a href="Noidung.html">Về Chúng Tôi</a>
+            <a href="sanpham.html">Sản Phẩm</a>
+            <a href="feedback.html">Góp ý</a>
+        </nav>
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <!-- Section Giới thiệu mới -->
+    <div class="intro">
+        <h2>Chào mừng đến với Bộ sưu tập Sản phẩm của Group 4 Future</h2>
+        <p>Khám phá các sản phẩm chất lượng cao với thiết kế hiện đại và giá cả hợp lý. Chúng tôi cam kết mang đến trải nghiệm mua sắm tốt nhất cho bạn. Dưới đây là một số sản phẩm nổi bật mà bạn có thể quan tâm.</p>
+    </div>
+
+    <h1 style="text-align: center;">Nội dung Sản phẩm</h1>
+    <div class="container">
+        <!-- Sản phẩm 1 (thực tế) -->
+        <a href="NDSP1.html" class="product-box">
+            <div class="product-content">
+                <img src="img/gen-h-z7185179443852_d3f450d89dd96992f2dc657d5a164ef3.jpg" alt="Sản phẩm 1 bên trái" class="product-image">
+                <div class="product-details">
+                    <h3 class="product-title">Thùng Rác MiNi</h3>
+                    <p class="product-description">Khi mà thùng rác không còn là thứ hôi hám nữa?!</p>
+                </div>
+                <img src="img/gen-h-z7185179446500_113da245c9b192178f2d5e5fc0378c36.jpg" alt="Sản phẩm 1 bên phải" class="product-image">
+            </div>
+        </a>
+
+        <!-- Coming Soon 2 -->
+        <a href="NDSP2.html" class="product-box">
+            <div class="product-content">
+                <img src="img/thayloc1.jpg" alt="Mãi chúc thầy" class="product-image">
+                <div class="product-details">
+                    <h3 class="product-title">11B11 20/11</h3>
+                    <p class="product-description">Ngày 20/11 ngày nhà giáo kính yêu!?</p>
+                </div>
+                <img src="img/thayloc2.jpg" alt="Lộc kính yêu!!!" class="product-image">
+            </div>
+        </a>
+
+        <!-- Coming Soon 3 -->
+        <a href="noidung/trangchu.html" class="product-box">
+            <div class="product-content">
+                <img src="img/ngochoi2.jpg" alt="Mãi chúc thầy" class="product-image">
+                <div class="product-details">
+                    <h3 class="product-title">Quang Trung [Lịch Sử]</h3>
+                    <p class="product-description">Lịch Sử có phải môn học nhàm chán?!</p>
+                </div>
+                <img src="img/rachgam2.jpg" alt="Lộc kính yêu!!!" class="product-image">
+            </div>
+        </a>
+
+        <!-- Coming Soon 4 -->
+        <div class="coming-soon">
+            <i class="fas fa-heart icon"></i>
+            <h3>Coming Soon!!</h3>
+        </div>
+
+        <!-- Coming Soon 5 -->
+        <div class="coming-soon">
+            <i class="fas fa-heart icon"></i>
+            <h3>Coming Soon!!</h3>
+        </div>
+
+        <!-- Coming Soon 6 -->
+        <div class="coming-soon">
+            <i class="fas fa-heart icon"></i>
+            <h3>Coming Soon!!</h3>
+        </div>
+
+        <!-- Coming Soon 7 -->
+        <div class="coming-soon">
+            <i class="fas fa-heart icon"></i>
+            <h3>Coming Soon!!</h3>
+        </div>
+
+        <!-- Coming Soon 8 -->
+        <div class="coming-soon">
+            <i class="fas fa-heart icon"></i>
+            <h3>Coming Soon!!</h3>
+        </div>
+    </div>
+
+    <!-- Section Liên hệ mới -->
+    <div class="contact">
+        <h2>Liên hệ với chúng tôi</h2>
+        <form>
+            <input type="text" placeholder="Tên của bạn" required>
+            <input type="email" placeholder="Email của bạn" required>
+            <textarea placeholder="Tin nhắn của bạn" rows="5" required></textarea>
+            <button type="submit">Gửi</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="social-media">
+            <a href="https://www.facebook.com" class="social-icon facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.twitter.com" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com" class="social-icon linkedin"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            // Thay icon
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+    </script>
+</body>
+</html>
